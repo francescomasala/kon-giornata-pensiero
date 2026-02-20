@@ -37,7 +37,8 @@
           <button class="btn" @click="saveAlias">Aggiorna alias</button>
         </div>
       </section>
-
+      
+      /*
       <section class="panel">
         <h3>Scansione NFC</h3>
         <p class="status">Usa un link NFC `.../scan/UUID` oppure scanner Web NFC.</p>
@@ -63,6 +64,8 @@
           <span class="status">{{ scanMessage }}</span>
         </div>
       </section>
+      */
+      
     </TabsContent>
 
     <TabsContent class="rv-tab-content" value="tappe">
