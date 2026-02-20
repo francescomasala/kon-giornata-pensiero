@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Player {
+  id         String     @id @default(cuid())
+  alias      String
+  createdAt  DateTime   @default(now())
+  progresses Progress[]
+
+  @@index([alias])
+}
+
+model Tag {
+  id             String     @id
+  title          String
+  question       String?
+  expectedAnswer String?
+  createdAt      DateTime   @default(now())
+  progresses     Progress[]
+}
+
+model Progress {
+  playerId     String
+  tagId        String
+  discoveredAt DateTime  @default(now())
+  passedAt     DateTime?
+  lastAnswer   String?
+  updatedAt    DateTime  @updatedAt
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, tagId])
+  @@index([playerId])
+  @@index([tagId])
+}
