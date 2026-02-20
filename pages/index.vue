@@ -36,36 +36,7 @@
           </div>
           <button class="btn" @click="saveAlias">Aggiorna alias</button>
         </div>
-      </section>
-      
-      /*
-      <section class="panel">
-        <h3>Scansione NFC</h3>
-        <p class="status">Usa un link NFC `.../scan/UUID` oppure scanner Web NFC.</p>
-        <Separator class="rv-separator" decorative />
-
-        <div class="inline">
-          <div>
-            <label for="manual-uuid">UUID tag (manuale)</label>
-            <input
-              id="manual-uuid"
-              v-model="manualUuid"
-              class="input-field mono"
-              placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-            />
-          </div>
-          <button class="btn" @click="markTagFromManual">Segna tag</button>
-        </div>
-
-        <div class="inline" style="margin-top: 0.6rem">
-          <button class="btn" :disabled="!nfcSupported" @click="startNfcScan">
-            Avvia scansione Web NFC
-          </button>
-          <span class="status">{{ scanMessage }}</span>
-        </div>
-      </section>
-      */
-      
+      </section>      
     </TabsContent>
 
     <TabsContent class="rv-tab-content" value="tappe">
