@@ -13,7 +13,16 @@
 import { Separator } from 'radix-vue'
 
 const route = useRoute()
-const uuid = String(route.params.uuid || '').toLowerCase()
+
+function sanitizeUuidParam(value: unknown) {
+  const raw = Array.isArray(value) ? value[0] || '' : value
+
+  return String(raw || '')
+    .replace(/\s+$/, '')
+    .toLowerCase()
+}
+
+const uuid = sanitizeUuidParam(route.params.uuid)
 const message = ref('Registrazione scansione in corso...')
 
 const { playerId, tagState, ensurePlayer, resetPlayer } = usePlayer()

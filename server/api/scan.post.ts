@@ -6,7 +6,7 @@ const uuidRegex =
 export default defineEventHandler(async (event) => {
   const body = await readBody<{ playerId?: string; uuid?: string }>(event)
   const playerId = body.playerId || ''
-  const uuid = (body.uuid || '').toLowerCase()
+  const uuid = (body.uuid || '').trim().toLowerCase()
 
   if (!playerId || !uuidRegex.test(uuid)) {
     throw createError({ statusCode: 400, statusMessage: 'Dati di scansione non validi' })

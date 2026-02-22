@@ -65,16 +65,25 @@
             </AccordionHeader>
 
             <AccordionContent class="rv-accordion-content">
-              <p class="mono status">UUID: {{ tag.id }}</p>
+              <p v-if="tag.discovered && tag.question"><strong>Domanda:</strong> {{ tag.question }}</p>
 
               <div v-if="tag.discovered && tag.requiresAnswer && !tag.passed">
-                <p v-if="tag.question"><strong>Domanda:</strong> {{ tag.question }}</p>
                 <div class="inline">
                   <div>
                     <label :for="`answer-${tag.id}`">Risposta</label>
                     <input :id="`answer-${tag.id}`" v-model="answers[tag.id]" class="input-field" />
                   </div>
                   <button class="btn" @click="submitAnswer(tag.id)">Invia</button>
+                </div>
+              </div>
+              <div v-else-if="tag.discovered && tag.question && !tag.requiresAnswer">
+                <p class="status">Puoi inserire una risposta libera.</p>
+                <div class="inline">
+                  <div>
+                    <label :for="`answer-${tag.id}`">Risposta libera</label>
+                    <input :id="`answer-${tag.id}`" v-model="answers[tag.id]" class="input-field" />
+                  </div>
+                  <button class="btn" @click="submitAnswer(tag.id)">Salva</button>
                 </div>
               </div>
 
@@ -312,6 +321,7 @@ async function submitAnswer(uuid: string) {
     return
   }
 
+  const tag = tags.value.find((item) => item.id === uuid)
   const payload = answers[uuid] || ''
   const result = await $fetch<{ correct: boolean }>('/api/answer', {
     method: 'POST',
@@ -322,7 +332,11 @@ async function submitAnswer(uuid: string) {
     }
   })
 
-  scanMessage.value = result.correct ? 'Risposta corretta.' : 'Risposta errata.'
+  scanMessage.value = tag?.requiresAnswer
+    ? result.correct
+      ? 'Risposta corretta.'
+      : 'Risposta errata.'
+    : 'Risposta libera salvata.'
   await refreshState()
 }
 

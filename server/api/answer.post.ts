@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
   }>(event)
 
   const playerId = body.playerId || ''
-  const uuid = (body.uuid || '').toLowerCase()
+  const uuid = (body.uuid || '').trim().toLowerCase()
   const answer = normalize(body.answer)
 
   if (!playerId || !uuidRegex.test(uuid)) {
